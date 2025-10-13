@@ -3,6 +3,10 @@ defmodule ToriiWeb.GatewayController do
 
   alias Torii.Gateway
 
+  def ping(conn, _params) do
+    json(conn, "ok")
+  end
+
   def mono_o_akeru(conn, _params) do
     with {:ok, %{body: body}} <- Gateway.open_front_gate() do
       json(conn, body)

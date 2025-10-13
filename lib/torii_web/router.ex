@@ -8,6 +8,7 @@ defmodule ToriiWeb.Router do
   scope "/api", ToriiWeb do
     pipe_through :api
 
+    get "/ping", GatewayController, :ping
     get "/mono_o_akeru", GatewayController, :mono_o_akeru
   end
 
