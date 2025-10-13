@@ -7,6 +7,8 @@ defmodule ToriiWeb.Router do
 
   scope "/api", ToriiWeb do
     pipe_through :api
+
+    get "/mono_o_akeru", GatewayController, :mono_o_akeru
   end
 
   # Enable LiveDashboard in development
