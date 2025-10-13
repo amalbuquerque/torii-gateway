@@ -1,18 +1,34 @@
 # Torii
 
-To start your Phoenix server:
 
-* Run `mix setup` to install and setup dependencies
-* Start Phoenix endpoint with `mix phx.server` or inside IEx with `iex -S mix phx.server`
+## Install it as `systemd` service
 
-Now you can visit [`localhost:4000`](http://localhost:4000) from your browser.
+Build the release:
 
-Ready to run in production? Please [check our deployment guides](https://hexdocs.pm/phoenix/deployment.html).
+```
+MIX_ENV=prod mix release
+```
 
-## Learn more
+Create a systemd service for it:
 
-* Official website: https://www.phoenixframework.org/
-* Guides: https://hexdocs.pm/phoenix/overview.html
-* Docs: https://hexdocs.pm/phoenix
-* Forum: https://elixirforum.com/c/phoenix-forum
-* Source: https://github.com/phoenixframework/phoenix
+```
+touch /etc/systemd/system/torii_gateway.service
+
+
+[Unit]
+Description=Torii Gateway for IoT stuff
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+TimeoutStartSec=0
+Type=notify
+Environment="SECRET_KEY_BASE='<cool_secret>'"
+Environment="PORT=9876"
+ExecStart=/home/andre/projs/personal/torii/_build/prod/rel/torii/bin/torii start
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
+```
