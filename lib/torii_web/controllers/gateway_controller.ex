@@ -3,6 +3,8 @@ defmodule ToriiWeb.GatewayController do
 
   alias Torii.Gateway
 
+  plug ToriiWeb.Plugs.Notifier
+
   def ping(conn, _params) do
     json(conn, "ok")
   end

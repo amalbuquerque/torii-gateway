@@ -1,5 +1,9 @@
 # Torii
 
+## TODO
+
+- Put Torii running on a Debian servier in proxmox instead of here
+- Send Telegram message each time the gate opens via Torii Gateway
 
 ## Install it as `systemd` service
 
